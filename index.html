@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liquidity and market manipulation</title>
+<meta name="claude:search" content="An explainer on market liquidity and how it can be manipulated, with a clickable order book that shows spoofing, real court cases, and a reality check on stop hunting theories. Written for beginners, in Australian dollars.">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#555;--link:#0000cc;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#181818;--ink:#e8e8e8;--soft:#aaa;--link:#9ab4ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#181818;--ink:#e8e8e8;--soft:#aaa;--link:#9ab4ff}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Times New Roman",Times,serif}
+main{max-width:38rem;margin:0 0 0 max(0px,8vw);padding:1.5rem 1rem 3rem}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 1rem}
+h2{font-size:1.25rem;margin:2rem 0 .5rem}
+a{color:var(--link)}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--soft);padding:.15rem .8rem;text-align:right}
+button{font:inherit}
+dt{font-weight:bold;margin-top:1rem}
+dd{margin:0}
+.src{color:var(--soft);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Liquidity, and how big traders have abused it</h1>
+<p>Liquidity is how easily you can buy or sell something without moving its price. A big bank share has many buyers and sellers, so your order barely registers. A tiny mining stock or a rare coin may have very few, so one order can shift the price a lot.</p>
+
+<h2>Spoofing, step by step</h2>
+<p>An order book lists who is waiting to buy and sell. Spoofing means posting large orders you plan to cancel, so others think demand or supply is real. This is a made-up example.</p>
+<div class="book">
+<table><thead><tr><th>Price</th><th>Selling</th><th>Buying</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="say" aria-live="polite"></p>
+<button id="go">Start the spoof</button>
+</div>
+
+<h2>Cases</h2>
+<dl>
+<dt>JPMorgan, gold, silver and US government debt (2020)</dt>
+<dd>The US regulator found traders placed hundreds of thousands of spoof orders from at least 2008 to 2016. The bank was ordered to pay US$920 million, roughly A$1.3 billion. <a href="https://www.cftc.gov/pressroom/pressreleases/8260-20">CFTC release</a></dd>
+<dt>COFCO, Australian wheat futures (December 2026)</dt>
+<dd>Two subsidiaries of the agribusiness giant admitted repeatedly manipulating a price benchmark and were ordered to pay A$15 million. <a href="https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-317mr-federal-court-orders-cofco-to-pay-15-million-in-penalties-for-australian-wheat-futures-benchmark-manipulation/">ASIC release</a></dd>
+<dt>An individual trader (2025)</dt>
+<dd>A Victorian man pleaded guilty in 2025 to manipulating three ASX shares, in a case involving wash trading: buying and selling with yourself to fake activity. <a href="https://asic.gov.au/about-asic/news-centre/find-a-media-release/2025-releases/25-302mr-victorian-man-sentenced-in-market-manipulation-case/">ASIC release</a></dd>
+</dl>
+
+<h2>Stop hunting</h2>
+<p>A stop-loss is an order to sell if the price falls to a set level (or buy if it rises to one). These tend to bunch near round numbers. A New York Fed study of currency markets found that triggering them can set off chains of fast price moves. <a href="https://www.newyorkfed.org/research/staff_reports/sr150">Read the study</a></p>
+<svg viewBox="0 0 360 230" style="max-width:100%;width:360px" role="img" aria-label="Made-up candlestick chart: the price dips below $10.00 once, closes back above it, then rises">
+<g stroke="currentColor" fill="none" stroke-width="1.5">
+<path d="M10 160H300" stroke-dasharray="4 4"/>
+<path d="M30 20V80M70 50V110M110 75V135M150 80V145M190 115V210M230 70V130M270 25V90"/>
+<g fill="currentColor"><path d="M20 35h20v35h-20zM60 70h20v30h-20zM140 85h20v50h-20z"/></g>
+<g style="fill:var(--bg)"><path d="M100 85h20v15h-20zM180 120h20v15h-20zM220 80h20v40h-20zM260 35h20v45h-20z"/></g>
+</g>
+<text x="305" y="165" fill="currentColor" font-size="14">$10.00</text>
+</svg>
+<p class="src">Made-up example. Solid candles closed lower than they opened; hollow ones closed higher. The thin lines show the highest and lowest prices. The fifth candle dips to $9.90, below the round number, then closes back above it.</p>
+<p>That does not prove a big player is hunting <em>your</em> stop. Online trading courses often explain every sharp wick as “smart money grabbing liquidity”. A chart alone can’t show who traded or why. News, thin trading or many stops firing together can look the same.</p>
+
+<h2>What you can do</h2>
+<ul>
+<li>Use limit orders in thinly traded markets, so you control the price. The trade may not happen.</li>
+<li>Be wary of a small stock or token that suddenly jumps while strangers hype it.</li>
+<li>Check how much actually trades each day before you buy, because you also have to get out.</li>
+</ul>
+<p class="src">General information only, not financial advice. Checked 31 December 2026. A$ conversion of the US figure is approximate, at 2020 exchange rates.</p>
+</main>
+<script>
+const base=[["$10.04",500,0],["$10.03",400,0],["$10.02",300,0],["$10.01",300,1],["$10.00",400,1],["$9.99",500,1]];
+const steps=[
+["A normal book. Buyers and sellers are waiting at each price.",[],"Start the spoof"],
+["The spoofer wants to sell high. They post huge buy orders (marked *) that they don’t want filled.",[["$10.00",5000,1],["$9.99",6000,1]],"See the reaction"],
+["Others see “demand” and pay more. The spoofer sells to them at $10.03.",[["$10.00",5000,1],["$9.99",6000,1],["$10.02",0,0],["$10.03",100,0]],"Cancel the fakes"],
+["The fake orders vanish. The demand was never there, and late buyers may have overpaid.",[["$10.02",0,0],["$10.03",100,0]],"Reset"]];
+let i=0;
+const rows=document.getElementById("rows");
+function draw(){
+const [text,changes,label]=steps[i];
+rows.innerHTML=base.map(r=>{
+const c=changes.find(x=>x[0]===r[0]),q=c?c[1]:r[1],v=q.toLocaleString("en-AU")+(c&&q>1000?" *":"");
+return `<tr><td>${r[0]}</td><td>${r[2]?"":v}</td><td>${r[2]?v:""}</td></tr>`;
+}).join("");
+document.getElementById("say").textContent=text;
+document.getElementById("go").textContent=label;
+}
+document.getElementById("go").onclick=()=>{i=(i+1)%steps.length;draw()};
+draw();
+</script>
+</body>
+</html>
