@@ -20,6 +20,30 @@ button{font:inherit}
 dt{font-weight:bold;margin-top:1rem}
 dd{margin:0}
 .src{color:var(--soft);font-size:.9rem}
+body{font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+main{max-width:40rem;padding:2.5rem 1.25rem 4rem}
+h1{font-size:2.2rem;text-align:center;border-bottom:3px double var(--ink);padding-bottom:1rem;margin-bottom:1.5rem}
+h2{border-bottom:1px solid var(--soft);padding-bottom:.25rem;margin-top:2.75rem}
+.book{text-align:center;border:1px solid var(--soft);padding:1.25rem 1rem;margin:1.5rem 0}
+table{margin:0 auto;width:100%;max-width:22rem}
+th{border-bottom-width:2px}
+td,th{padding:.3rem .8rem}
+#say{min-height:3.3em}
+button{padding:.45rem 1.1rem;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:3px;cursor:pointer}
+svg{display:block;margin:1.5rem auto .5rem}
+dt{margin-top:1.4rem}
+li{margin-bottom:.5rem}
+:root{--accent:#0b6170;--buy:#137a3f;--sell:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#6cc5d4;--buy:#5fce8b;--sell:#ff8a80}}
+:root[data-theme="dark"]{--accent:#6cc5d4;--buy:#5fce8b;--sell:#ff8a80}
+h1,h2{color:var(--accent)}
+h1{border-color:var(--accent)}
+h2{border-color:var(--accent)}
+th:nth-child(2),td:nth-child(2){color:var(--sell)}
+th:nth-child(3),td:nth-child(3){color:var(--buy)}
+button{background:var(--accent);border-color:var(--accent)}
+.down{fill:var(--sell);stroke:var(--sell)}
+.up{fill:var(--buy);stroke:var(--buy)}
 </style>
 </head>
 <body>
@@ -51,12 +75,12 @@ dd{margin:0}
 <g stroke="currentColor" fill="none" stroke-width="1.5">
 <path d="M10 160H300" stroke-dasharray="4 4"/>
 <path d="M30 20V80M70 50V110M110 75V135M150 80V145M190 115V210M230 70V130M270 25V90"/>
-<g fill="currentColor"><path d="M20 35h20v35h-20zM60 70h20v30h-20zM140 85h20v50h-20z"/></g>
-<g style="fill:var(--bg)"><path d="M100 85h20v15h-20zM180 120h20v15h-20zM220 80h20v40h-20zM260 35h20v45h-20z"/></g>
+<g class="down"><path d="M20 35h20v35h-20zM60 70h20v30h-20zM140 85h20v50h-20z"/></g>
+<g class="up"><path d="M100 85h20v15h-20zM180 120h20v15h-20zM220 80h20v40h-20zM260 35h20v45h-20z"/></g>
 </g>
 <text x="305" y="165" fill="currentColor" font-size="14">$10.00</text>
 </svg>
-<p class="src">Made-up example. Solid candles closed lower than they opened; hollow ones closed higher. The thin lines show the highest and lowest prices. The fifth candle dips to $9.90, below the round number, then closes back above it.</p>
+<p class="src">Made-up example. Red candles closed lower than they opened; green ones closed higher. The thin lines show the highest and lowest prices. The fifth candle dips to $9.90, below the round number, then closes back above it.</p>
 <p>That does not prove a big player is hunting <em>your</em> stop. Online trading courses often explain every sharp wick as “smart money grabbing liquidity”. A chart alone can’t show who traded or why. News, thin trading or many stops firing together can look the same.</p>
 
 <h2>What you can do</h2>
